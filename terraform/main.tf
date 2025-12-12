@@ -113,3 +113,28 @@ resource "azurerm_synapse_sql_pool" "dedicated_pool" {
     env = "demo"
   }
 }
+
+
+resource "azurerm_synapse_spark_pool" "spark_pool" {
+  name                 = "buddhimaspark"
+  synapse_workspace_id = azurerm_synapse_workspace.syn.id
+
+  # Cheapest common option shown in examples: MemoryOptimized + Small :contentReference[oaicite:8]{index=8}
+  node_size_family = "MemoryOptimized"
+  node_size        = "Small"
+
+  # Keep it minimal. (If your tenant enforces a higher minimum, bump this.)
+  node_count = 3
+
+  # Auto-pause to reduce cost when idle (Spark compute stops after idle TTL).
+  auto_pause {
+    delay_in_minutes = 15
+  }
+
+  # Optional: set Spark version if you need determinism
+  spark_version = "3.4"
+
+  tags = {
+    env = "demo"
+  }
+}
